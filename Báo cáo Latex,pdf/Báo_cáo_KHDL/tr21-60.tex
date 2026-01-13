@@ -1,0 +1,272 @@
+\documentclass[graybox]{svmult}
+
+
+% choose options for [] as required from the list % in the
+%Reference Guide
+
+\usepackage{mathptmx}       % selects Times Roman as basic font
+\usepackage{helvet}         % selects Helvetica as sans-serif font
+\usepackage{courier}        % selects Courier as typewriter font
+\usepackage{type1cm}        % activate if the above 3 fonts are
+                            % not available on your system
+%
+\usepackage{makeidx}         % allows index generation
+\usepackage{graphicx}        % standard LaTeX graphics tool
+                             % when including figure files
+\usepackage{multicol}        % used for the two-column index
+\usepackage[bottom]{footmisc}% places footnotes at page bottom
+
+% -----------------------------------------------------------------------------------
+
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{xcolor, soulutf8}
+\newcommand{\highlight}[1]{\colorbox{yellow!50}{#1}}
+% \usepackage{outlines}
+% \usepackage{fancybox} % Tạo khung box
+% \usepackage{amsthm} % Cho phép thêm các môi trường định nghĩa
+% \usepackage{latexsym} % Các kí hiệu toán học
+% \usepackage{amsmath} % Hỗ trợ một số biểu thức toán học
+% \usepackage{amssymb} % Bổ sung thêm kí hiệu về toán học
+% \usepackage{amsbsy} % Hỗ trợ các kí hiệu in đậm
+% \usepackage{array} % Tạo bảng array
+\usepackage{enumitem} % Cho phép thay đổi kí hiệu của list
+% \usepackage{subfiles} % Chèn các file nhỏ, giúp chia các chapter ra nhiều file hơn
+\usepackage[small,compact]{titlesec} % Giúp chỉnh sửa các tiêu đề, đề mục như chương, phần,..
+\titlespacing{\section}{0pt}{*4}{*1.5}
+\usepackage{titletoc}
+% \usepackage{chngcntr} % Dùng để thiết lập lại cách đánh số caption,..
+\usepackage{pdflscape} % Đưa các bảng có kích thước đặt theo chiều ngang giấy
+% \usepackage{afterpage}
+% \usepackage[ruled,vlined]{algorithm2e}  % Hỗ trợ viết các giải thuật
+% \usepackage{capt-of} % Cho phép sử dụng caption lớn đối với landscape page
+% \usepackage{multirow} % Merge cells
+% \usepackage{fancyhdr} % Cho phép tùy biến header và footer
+% \usepackage{microtype}
+% \usepackage[natbib,backend=biber,style=ieee]{biblatex} % Giúp chèn tài liệu tham khảo
+% \usepackage{parskip}
+% \usepackage{listings}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{setspace}
+\edef\restoreparindent{\parindent=\the\parindent\relax}
+\usepackage{parskip}
+\restoreparindent
+
+% % package content table
+% \usepackage{tocbasic}
+
+% \usepackage{blindtext}
+
+% % custom packages
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tabularray}
+\usepackage{lineno}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{scrextend} 
+ \usepackage{multirow}			% Multirow tables
+ \usepackage{subfig}
+\usepackage{array}
+\usepackage{lineno}
+\usepackage{graphicx}
+\usepackage{scrextend} 
+% to typeset URLs, URIs, and DOIs
+\usepackage{url}
+\usepackage{mathtools}
+%  \usepackage[dvips]{graphicx}
+%  \usepackage{epsfig}
+%  \usepackage{array}
+ \usepackage{epsf}
+% \usepackage{subfigure}
+\usepackage{indentfirst}
+\usepackage[utf8]{inputenc} % Cho phép nhập ký tự Unicode
+\usepackage[T5]{fontenc}    % Quan trọng: Bảng mã font T5 cho tiếng Việt
+\usepackage[vietnamese]{babel} 
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+\renewcommand\tabularxcolumn[1]{m{#1}}
+\newcommand{\itemEq}[1]{%
+        \begingroup%
+        \setlength{\abovedisplayskip}{0pt}%
+        \setlength{\belowdisplayskip}{0pt}%
+        \parbox[c]{\linewidth}{\begin{flalign}#1&&\end{flalign}}%
+        \endgroup}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% see the list of further useful packages % in the Reference Guide
+
+\makeindex             % used for the subject index
+                       % please use the style svind.ist with
+                       % your makeindex program
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\title*{Nghiên cứu và Ứng dụng các Phương pháp Học máy trong Nhận diện Cảm xúc Khuôn mặt}
+\titlerunning{}
+\author{Tạ Quốc Tuấn , Nguyễn Quang Tuyến , Lê Tiến Thức , Lê Văn Quang Trung , Đinh Quốc Tuấn}
+
+\authorrunning{Ta Quoc Tuan et al.}
+
+
+
+\maketitle
+
+\abstract*{Nhận diện cảm xúc khuôn mặt (Facial Emotion Recognition - FER) là một trong những bài toán quan trọng trong lĩnh vực thị giác máy tính .Tuy nhiên , việc đánh giá chính xác cảm xúc của một người là một thách thức lớn do sự đa dạng về tư thế, điều kiện ánh sáng và sự che khuất.Trong bài tập lớn lần này, nhóm em tập trung đánh giá và so sánh hiệu năng của các kiến trúc học sâu tiên tiến nhằm giải quyết bài toán trên. Cụ thể, chúng em thực hiện xây dựng và khảo sát các mô hình như mạng nơ-ron tích chập (CNN) truyền thống đến các kiến trúc dựa trên Transformer hiện đại như Vision Transformer (ViT) và NaViT (Native Resolution ViT). Ngoài ra, nhóm em nghiên cứu triển khai kỹ thuật học tương phản (Contrastive Learning) nhằm tăng cường khả năng biểu diễn đặc trưng và phân biệt giữa các lớp cảm xúc có sự tương đồng cao. Các thực nghiệm được tiến hành trên bộ dữ liệu AffectNet – một trong những tập dữ liệu quy mô lớn nhất hiện nay về ảnh mặt người trong môi trường thực tế, được tiền xử lý và chuẩn hóa theo định dạng YOLO. Đánh giá thực nghiệm của nhóm cho thấy mô hình CNN mà nhóm đã xây dựng được có hiệu suất tốt nhất trong cả tập đánh giá và tập kiểm tra . Nhóm em triển khai mô hình CNN đã huấn luyện trong các tác vụ thực tế như live streaming và nhận diện cảm xúc học sinh trong môi trường thực tế. }
+
+\abstract{Nhận diện cảm xúc khuôn mặt (Facial Emotion Recognition - FER) là một trong những bài toán quan trọng trong lĩnh vực thị giác máy tính .Tuy nhiên , việc đánh giá chính xác cảm xúc của một người là một thách thức lớn do sự đa dạng về tư thế, điều kiện ánh sáng và sự che khuất.Trong bài tập lớn lần này, nhóm em tập trung đánh giá và so sánh hiệu năng của các kiến trúc học sâu tiên tiến nhằm giải quyết bài toán trên. Cụ thể, chúng em thực hiện xây dựng và khảo sát các mô hình như mạng nơ-ron tích chập (CNN) truyền thống đến các kiến trúc dựa trên Transformer hiện đại như Vision Transformer (ViT) và NaViT (Native Resolution ViT). Ngoài ra, nhóm em nghiên cứu triển khai kỹ thuật học tương phản (Contrastive Learning) nhằm tăng cường khả năng biểu diễn đặc trưng và phân biệt giữa các lớp cảm xúc có sự tương đồng cao. Các thực nghiệm được tiến hành trên bộ dữ liệu AffectNet – một trong những tập dữ liệu quy mô lớn nhất hiện nay về ảnh mặt người trong môi trường thực tế, được tiền xử lý và chuẩn hóa theo định dạng YOLO. Đánh giá thực nghiệm của nhóm cho thấy mô hình CNN mà nhóm đã xây dựng được có hiệu suất tốt nhất trong cả tập đánh giá và tập kiểm tra . Nhóm em triển khai mô hình CNN đã huấn luyện trong các tác vụ thực tế như live streaming và nhận diện cảm xúc học sinh trong môi trường thực tế. }
+
+\keywords{Facial Expression Recognition , CNN ,Vision Transformer , Contrastive Learning}
+
+\section{Introduction}\label{sec:rel_res}
+%
+Lĩnh vực Thị giác máy tính (Computer Vision) đã chứng kiến những bước tiến vượt bậc trong những thập kỷ gần đây, chuyển dịch mạnh mẽ từ các kỹ thuật trích xuất đặc trưng thủ công sang các kiến trúc Học sâu (Deep Learning) tiên tiến với khả năng biểu diễn dữ liệu phức tạp. Trong bối cảnh đó, bài toán Nhận diện Cảm xúc Khuôn mặt (Facial Expression Recognition - FER) nổi lên như một hướng nghiên cứu trọng tâm, đánh dấu sự phát triển từ khả năng nhận dạng đối tượng đơn thuần sang khả năng thấu hiểu trạng thái tâm lý và hành vi con người. Thông qua việc phân tích các biến đổi hình thái học và các đặc trưng vi mô trên khuôn mặt, các mô hình FER hiện đại đóng vai trò thiết yếu trong việc giải mã các tín hiệu phi ngôn ngữ. Sự hoàn thiện của bài toán này là tiền đề quan trọng để nâng cao hiệu quả của Tương tác Người - Máy (Human-Computer Interaction - HCI), hướng tới xây dựng các hệ thống thông minh có khả năng thích ứng và phản hồi tự nhiên với cảm xúc của người dùng. }
+
+% To apply picture fuzzy sets with knowledge reasoning, the investigation was improved to develop  clinical decision making in DSSs \cite{Hai2022},
+\hl{Nắm rõ được sự quan trọng và tính ứng dụng của tác vụ nhận diện cảm xúc khuôn mặt, trong bài tập lớn lần này nhóm em quyết định tập trung nghiên cứu và so sánh hiệu quả của các kiến trúc học sâu tiên tiến, bao gồm mạng tích chập (CNN) và các mô hình dựa trên Transformer như ViT và NaViT , cũng như phương pháp Học Tương Phản (Contrastive Learning). Nhóm sẽ tiến hành thực nghiệm trên tập dữ liệu AfectNet để đánh giá khả năng xử lý đa phân giải của NaViT cũng như sự vượt trội trong việc nắm bắt ngữ cảnh toàn cục của dòng Transformer so với CNN. Thông qua đó, kết quả nghiên cứu hướng tới việc đề xuất một cấu hình mô hình tối ưu, cân bằng giữa độ chính xác và tính ổn định cho các ứng dụng thực tế.Các đóng góp chính của dự án được trình bày dưới đây :}
+
+\begin{itemize}
+    \item \hl{Nghiên cứu về các phương pháp tiên tiến trong tác vụ nhận diện cảm xúc như : CNN , Vision Transformer , NaViT và Học Tương Phản (Contrastive  Learning)}
+    \item \hl{Triển khai huấn luyện và đánh giá các mô hình trên tập dữ liệu AffectNet định dạng YOLO . Kết quả thu được là trong các mô hình thì mô hình CNN đạt hiệu suất tốt nhất trên tập đánh giá và tập kiểm tra với độ chính xác lên tới ....}
+    \item \hl{Từ các kết quả đã thu được, nhóm triển khai đánh giá mô hình tốt nhất (CNN) trên các tác vụ thực tế như Live Streaming hoặc đánh giá cảm xúc của mọi người trong một video . }
+\end{itemize}
+
+\hl{Nội dung của bài báo sẽ được trình bày như sau : Phần 2 sẽ trình bày về Tập dữ liệu mà nhóm đã sử dụng ; Phần 3 sẽ trình bày về tổng quan các phương thức mà nhóm triển khai ; Phần 4 trình bày về môi trường triển khai , cài đặt tham số cũng như kết quả đánh giá ; Phần 5 sẽ trình bày về các Use Case thực tế mà nhóm đã triển khai ; Phần 6 sẽ nêu ra kết luận và hướng phát triển.  }
+
+\section{\colorbox{yellow}{Thu thập và tiền xử lý dữ liệu}} \label{sec:rel_res2}
+\subsection{Thu thập dữ liệu}
+\subsection{Tiền xử lý dữ liệu}
+\section{\colorbox{yellow}{Các phương pháp thực nghiệm}} 
+\subsection{Convolutional Neural Network - CNN}
+\subsubsection{Cơ sở lý thuyết}
+\indent Mạng nơ-ron tích chập (Convolutional Neural Network - CNN) là một kiến trúc chuyên biệt của mạng nơ-ron nhân tạo, được thiết kế để xử lý dữ liệu có dạng lưới (grid-like topology), điển hình là hình ảnh. Sức mạnh của CNN nằm ở khả năng tự động trích xuất các đặc trưng từ mức thấp (cạnh, góc) đến mức cao (mắt, miệng, khuôn mặt) thông qua cơ chế chia sẻ trọng số (weight sharing) và kết nối cục bộ (local connectivity).\\
+Một mô hình CNN điển hình bao gồm ba thành phần chính:
+\begin{itemize}
+    \item \textbf{Lớp tích chập (Convolutional Layer):} Đây là thành phần nòng cốt thực hiện phép toán tích chập giữa đầu vào và các bộ lọc (filters/kernels) để tạo ra các bản đồ đặc trưng (feature maps). Công thức toán học cho một phép tích chập 2D được biểu diễn như sau:
+    \begin{equation}
+        S(i, j) = (I * K)(i, j) = \sum_{m} \sum_{n} I(m, n) K(i - m, j - n)
+    \end{equation}
+    Trong đó $I$ là ảnh đầu vào, $K$ là bộ lọc (kernel), và $S$ là bản đồ đặc trưng đầu ra.
+    
+    \item \textbf{Lớp gộp (Pooling Layer):} Thường đi sau lớp tích chập nhằm giảm chiều dữ liệu (down-sampling), giúp giảm chi phí tính toán và tăng tính bất biến (invariance) đối với các dịch chuyển nhỏ của đối tượng. Các kỹ thuật phổ biến là Max Pooling và Average Pooling.
+    
+    \item \textbf{Lớp kết nối đầy đủ (Fully Connected Layer - FC):} Nằm ở cuối mạng, các lớp này nhận vector đặc trưng đã được làm phẳng (flatten) và thực hiện phân loại dựa trên các đặc trưng đó. Hàm kích hoạt Softmax thường được sử dụng ở lớp cuối cùng để đưa ra xác suất cho từng lớp cảm xúc:
+    \begin{equation}
+        \sigma(z)_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
+    \end{equation}
+\end{itemize}
+\subsubsection{Kiến trúc triển khai}
+\subsection{Vision Transformer - ViT}
+\subsubsection{Cơ sở lý thuyết}
+Vision Transformer (ViT) đánh dấu sự chuyển dịch mô hình từ CNN sang việc áp dụng kiến trúc Transformer thuần túy trong thị giác máy tính. Khác với CNN tập trung vào các đặc trưng cục bộ, ViT tận dụng cơ chế Tự sự chú ý (Self-Attention) để nắm bắt các mối quan hệ toàn cục (global context) giữa các phần khác nhau của bức ảnh ngay từ các lớp đầu tiên.
+
+
+
+Quy trình xử lý của ViT dựa trên các nguyên lý sau:
+\begin{itemize}
+    \item \textbf{Patch Embedding:} Ảnh đầu vào $x \in \mathbb{R}^{H \times W \times C}$ được chia thành chuỗi các mảnh nhỏ (patches) cố định $x_p \in \mathbb{R}^{N \times (P^2 \cdot C)}$. Các patch này sau đó được chiếu tuyến tính vào không gian vector và cộng thêm thông tin vị trí (Positional Embedding) để giữ lại thông tin về không gian.
+    
+    \item \textbf{Multi-head Self-Attention (MSA):} Đây là trái tim của ViT, cho phép mô hình cân nhắc tầm quan trọng của các patch khác nhau đối với nhau. Đầu ra của cơ chế attention được tính toán dựa trên các vector Query ($Q$), Key ($K$) và Value ($V$):
+    \begin{equation}
+        \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+    \end{equation}
+    Trong đó $d_k$ là chiều của vector key, giúp chuẩn hóa gradient.
+\end{itemize}
+ViT khắc phục hạn chế của CNN trong việc mô hình hóa các mối quan hệ xa (long-range dependencies), điều này đặc biệt hữu ích trong nhận diện cảm xúc khi sự kết hợp giữa các đặc trưng xa nhau (ví dụ: mắt và miệng) quyết định trạng thái cảm xúc.
+
+\subsubsection{Kiến trúc triển khai}
+% (Phần này điền việc sử dụng ViT-Base hay ViT-Large, v.v.)
+
+\subsection{Native Vision Transformer - NaVit}
+
+\subsubsection{Cơ sở lý thuyết}
+Mặc dù ViT rất mạnh mẽ, nhưng nó tồn tại nhược điểm là yêu cầu ảnh đầu vào phải được thay đổi kích thước (resize) hoặc cắt (crop) về một kích thước cố định (thường là $224 \times 224$), điều này có thể gây mất mát thông tin hoặc phá vỡ tỉ lệ khung hình. Native Resolution ViT (NaViT) được Google DeepMind giới thiệu nhằm giải quyết vấn đề này.
+
+
+
+Các cải tiến lý thuyết chính của NaViT bao gồm:
+\begin{itemize}
+    \item \textbf{Xử lý đa phân giải (Native Resolution Processing):} NaViT xử lý trực tiếp các ảnh ở độ phân giải gốc mà không cần resize. Thay vì ép buộc mọi ảnh thành một tensor cố định, NaViT chia ảnh gốc thành các patch và xử lý chúng linh hoạt.
+    
+    \item \textbf{Patch Packing (Đóng gói Patch):} Trong quá trình huấn luyện theo batch, các patch từ nhiều ảnh có kích thước khác nhau được "đóng gói" (pack) lại thành một chuỗi duy nhất có chiều dài cố định. Cơ chế Masking Attention được sử dụng để ngăn các patch của ảnh này tương tác với patch của ảnh khác trong cùng một chuỗi (Self-attention masking).
+    \begin{equation}
+        \text{MaskedAttention}(Q, K, V, M) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}} + M\right)V
+    \end{equation}
+    Với $M$ là ma trận che, đảm bảo tính độc lập giữa các ví dụ trong cùng một chuỗi đóng gói.
+\end{itemize}
+Nhờ cơ chế này, NaViT hoạt động hiệu quả hơn về mặt tính toán và bảo toàn được các chi tiết quan trọng của khuôn mặt ở các tỉ lệ khung hình khác nhau.
+
+\subsubsection{Kiến trúc triển khai}
+% (Phần này mô tả việc implement NaViT)
+
+\subsection{Contrastive Learning}
+
+\subsubsection{Cơ sở lý thuyết}
+Học tương phản (Contrastive Learning) là một phương pháp học biểu diễn (Representation Learning) mạnh mẽ, không tập trung vào việc phân loại trực tiếp từng điểm dữ liệu mà tập trung vào việc học cách phân biệt sự tương đồng và khác biệt giữa các dữ liệu trong không gian nhúng (embedding space).
+
+
+
+Nguyên lý hoạt động dựa trên việc tối ưu hóa khoảng cách giữa các cặp dữ liệu:
+\begin{itemize}
+    \item \textbf{Cặp mẫu dương (Positive Pairs):} Là hai phiên bản khác nhau của cùng một ảnh gốc (được tạo ra qua Data Augmentation như xoay, cắt, đổi màu). Mục tiêu là kéo các vector đặc trưng của chúng lại gần nhau.
+    \item \textbf{Cặp mẫu âm (Negative Pairs):} Là các ảnh khác nhau (hoặc các lớp cảm xúc khác nhau). Mục tiêu là đẩy các vector đặc trưng của chúng ra xa nhau.
+\end{itemize}
+
+Hàm mất mát phổ biến được sử dụng là \textbf{InfoNCE Loss} (hoặc NT-Xent trong SimCLR):
+\begin{equation}
+    \mathcal{L}_{i,j} = -\log \frac{\exp(\text{sim}(z_i, z_j) / \tau)}{\sum_{k=1}^{2N} \mathbb{1}_{[k \neq i]} \exp(\text{sim}(z_i, z_k) / \tau)}
+\end{equation}
+Trong đó:
+\begin{itemize}
+    \item $\text{sim}(u, v) = \frac{u^T v}{\|u\| \|v\|}$ là độ tương đồng cosine.
+    \item $z_i, z_j$ là biểu diễn vector của cặp mẫu dương.
+    \item $\tau$ là tham số nhiệt độ (temperature parameter).
+\end{itemize}
+Trong bài toán FER, Contrastive Learning giúp mô hình học được các đặc trưng bất biến (robust features) của khuôn mặt, giúp phân biệt rõ ràng hơn giữa các cảm xúc có biểu hiện gần giống nhau (như "Sợ hãi" và "Ngạc nhiên").
+
+\subsubsection{Kiến trúc triển khai}
+
+\section{Cài đặt và kết quả thực nghiệm}\label{sec:rel_res4}
+\subsection{Cài đặt cấu hình huấn luyện}
+\subsubsection{Cài đặt siêu tham số}
+\subsubsection{Chiến lược tối ưu huấn luyện}
+\subsection{Kết quả}
+\section{Các thực nghiệm thực tế}\label{sec:rel_res4}
+\subsection{Realtime Streaming}
+\subsection{Nhận diện cảm xúc qua video}
+\section{Kết luận và Hướng phát triển} \label{sec:disc}
+
+Trong bài tập lớn này, nhóm chúng em đã tập trung nghiên cứu và giải quyết bài toán Nhận diện cảm xúc khuôn mặt (FER) thông qua việc khảo sát và đánh giá các kiến trúc học sâu tiên tiến từ CNN truyền thống đến các mô hình dựa trên Transformer (ViT, NaViT) và kỹ thuật Contrastive Learning trên tập dữ liệu AffectNet. Dưới đây là tổng kết về các kết quả đạt được, những hạn chế còn tồn tại và phương hướng phát triển trong tương lai.
+
+\subsection{Kết quả đạt được}
+Dựa trên quá trình thực nghiệm và triển khai, nhóm đã đạt được những kết quả chính sau:
+\begin{itemize}
+    \item \textbf{Đánh giá toàn diện các kiến trúc:} Nhóm đã xây dựng và so sánh thành công hiệu năng của nhiều mô hình khác nhau. Kết quả thực nghiệm cho thấy, mô hình \textbf{CNN} do nhóm tự xây dựng đạt độ ổn định và hiệu suất tốt nhất trên cả tập đánh giá và tập kiểm tra, vượt trội hơn so với việc áp dụng trực tiếp các mô hình Transformer phức tạp trong bối cảnh dữ liệu hiện tại.
+    \item \textbf{Ứng dụng thực tế hiệu quả:} Nhóm đã đóng gói và triển khai thành công mô hình CNN vào các bài toán thực tế như nhận diện cảm xúc qua luồng video trực tiếp (Live Streaming) và phân tích cảm xúc học sinh. Hệ thống hoạt động với tốc độ đáp ứng nhanh (real-time) và đưa ra dự đoán khá chính xác trong điều kiện ánh sáng tiêu chuẩn.
+    \item \textbf{Xử lý dữ liệu quy mô lớn:} Nhóm đã làm chủ được quy trình tiền xử lý và chuẩn hóa tập dữ liệu AffectNet sang định dạng YOLO, tạo tiền đề cho việc huấn luyện các mô hình phát hiện đối tượng và phân loại sau này.
+\end{itemize}
+
+\subsection{Hạn chế}
+Bên cạnh những kết quả tích cực, nghiên cứu vẫn còn một số hạn chế cần khắc phục:
+\begin{itemize}
+    \item \textbf{Mất cân bằng dữ liệu:} Mặc dù AffectNet là bộ dữ liệu lớn, nhưng sự phân bố giữa các lớp cảm xúc (ví dụ: Vui vẻ so với Sợ hãi hoặc Ghê tởm) vẫn chưa đồng đều. Điều này khiến mô hình có xu hướng dự đoán kém hơn ở các lớp cảm xúc ít dữ liệu.
+    \item \textbf{Khả năng tổng quát hóa trong môi trường phức tạp:} Trong các điều kiện thực tế khắc nghiệt như thiếu sáng, góc quay nghiêng quá lớn hoặc khuôn mặt bị che khuất một phần (occlusion), độ chính xác của mô hình CNN có xu hướng giảm sút.
+    \item \textbf{Giới hạn của mô hình Transformer:} Mặc dù ViT và NaViT là các kiến trúc mạnh mẽ, nhưng việc huấn luyện chúng đòi hỏi tài nguyên tính toán rất lớn và lượng dữ liệu khổng lồ để hội tụ tốt. Trong phạm vi bài tập lớn, nhóm chưa thể khai thác hết tiềm năng của các kiến trúc này do hạn chế về phần cứng.
+\end{itemize}
+
+\subsection{Hướng phát triển}
+Để nâng cao hiệu quả của hệ thống, nhóm đề xuất các hướng nghiên cứu tiếp theo:
+\begin{itemize}
+    \item \textbf{Tăng cường dữ liệu (Data Augmentation):} Áp dụng các kỹ thuật sinh dữ liệu (GANs) hoặc cân bằng lại trọng số loss function để cải thiện khả năng nhận diện các lớp cảm xúc hiếm gặp.
+    \item \textbf{Mô hình lai (Hybrid Models):} Nghiên cứu kết hợp ưu điểm trích xuất đặc trưng cục bộ của CNN và khả năng nắm bắt ngữ cảnh toàn cục của Transformer để tạo ra một kiến trúc lai (CNN-Transformer) mạnh mẽ hơn.
+    \item \textbf{Tích hợp đa phương thức (Multimodal):} Kết hợp nhận diện cảm xúc qua hình ảnh khuôn mặt với tín hiệu giọng nói (Audio) hoặc cử chỉ cơ thể để tăng độ tin cậy của hệ thống trong các ứng dụng HCI.
+    \item \textbf{Tối ưu hóa cho thiết bị biên:} Sử dụng các kỹ thuật như Pruning (cắt tỉa), Quantization (lượng tử hóa) hoặc Knowledge Distillation (chưng cất tri thức) để giảm kích thước mô hình, cho phép chạy mượt mà trên các thiết bị di động hoặc IoT có cấu hình thấp.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\end{thebibliography}
+\end{document}
